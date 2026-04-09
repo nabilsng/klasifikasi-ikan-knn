@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda | Klasifikasi Ikan{% endblock %}
+
+{% block content %}
+<section class="landing-hero">
+    <div class="container">
+        <div class="row hero-row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content reveal">
+
+
+                    <h1 class="landing-title mt-4">
+                        Klasifikasi Jenis Ikan
+                        <span class="gradient-text d-block">Cepat, Modern, dan Terukur</span>
+                    </h1>
+
+                    <p class="landing-subtitle mt-4">
+                        Website ini dirancang untuk mengklasifikasikan citra ikan ke dalam tiga jenis,
+                        yaitu <strong>Tongkol</strong>, <strong>Kembung</strong>, dan <strong>Tenggiri</strong>,
+                        menggunakan proses <strong>preprocessing</strong>, <strong>ekstraksi fitur</strong>,
+                        dan model <strong>K-Nearest Neighbor (KNN)</strong>.
+                    </p>
+
+                    <div class="hero-actions mt-4">
+                        <a href="{{ url_for('klasifikasi') }}" class="btn btn-primary-modern btn-lg-modern">
+                            Mulai Klasifikasi
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                        <a href="#alur-sistem" class="btn btn-outline-modern btn-lg-modern">
+                            Lihat Alur Sistem
+                        </a>
+                    </div>
+
+                    <div class="hero-stats mt-5">
+                        <div class="stat-box">
+                            <h4>3</h4>
+                            <p>Kelas Ikan</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>KNN</h4>
+                            <p>Metode Klasifikasi</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Upload</h4>
+                            <p>Input Citra Digital</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-showcase reveal-delay">
+                    <div class="showcase-chip-row">
+                        <div class="showcase-chip">
+                            <i class="bi bi-image"></i>
+                            <span>Input Citra</span>
+                        </div>
+
+                        <div class="showcase-chip showcase-chip-soft">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Output Klasifikasi</span>
+                        </div>
+                    </div>
+
+                    <div class="showcase-card">
+                        <div class="showcase-card-head">
+                            <div class="window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="window-status">
+                                <i class="bi bi-cpu me-2"></i>
+                                Model KNN
+                            </div>
+                        </div>
+
+                        <div class="showcase-card-body">
+                            <div class="showcase-icon">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <h3>Sistem Klasifikasi Jenis Ikan</h3>
+
+                            <p>
+                                Unggah gambar ikan, lalu sistem akan menjalankan preprocessing,
+                                ekstraksi fitur, dan prediksi kelas secara otomatis dengan alur
+                                yang sederhana dan terstruktur.
+                            </p>
+
+                            <div class="showcase-flow">
+                                <div class="flow-pill">Upload</div>
+                                <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
+                                <div class="flow-pill">Proses</div>
+                                <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
+                                <div class="flow-pill">Hasil</div>
+                            </div>
+
+                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="landing-section" id="keunggulan">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span class="badge-soft mb-3">Keunggulan Sistem</span>
+            <h2>Mengapa Sistem Ini Digunakan?</h2>
+            <p>
+                Sistem dirancang untuk membantu proses identifikasi jenis ikan berbasis citra digital
+                secara sederhana, terstruktur, dan mudah digunakan.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-md-4">
+                <div class="premium-card reveal-on-scroll">
+                    <div class="premium-icon">
+                        <i class="bi bi-camera"></i>
+                    </div>
+                    <h5>Input Berbasis Citra</h5>
+                    <p>
+                        Pengguna cukup mengunggah gambar ikan melalui halaman klasifikasi
+                        tanpa proses yang rumit.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="premium-card reveal-on-scroll">
+                    <div class="premium-icon">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h5>Proses Otomatis</h5>
+                    <p>
+                        Sistem melakukan preprocessing, ekstraksi fitur, dan klasifikasi
+                        secara otomatis menggunakan model KNN.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="premium-card reveal-on-scroll">
+                    <div class="premium-icon">
+                        <i class="bi bi-ui-checks-grid"></i>
+                    </div>
+                    <h5>Hasil Mudah Dipahami</h5>
+                    <p>
+                        Output ditampilkan secara ringkas dan jelas sehingga pengguna
+                        dapat langsung melihat hasil klasifikasi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="landing-section alt-section" id="alur-sistem">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span class="badge-soft mb-3">Alur Sistem</span>
+            <h2>Bagaimana Sistem Bekerja?</h2>
+            <p>
+                Proses klasifikasi dilakukan secara berurutan mulai dari citra input
+                hingga menghasilkan jenis ikan yang terklasifikasi.
+            </p>
+        </div>
+
+        <div class="workflow-grid mt-5">
+            <div class="workflow-step reveal-on-scroll">
+                <div class="workflow-number">1</div>
+                <h5>Upload Gambar</h5>
+                <p>Pengguna mengunggah citra ikan ke dalam sistem.</p>
+            </div>
+
+            <div class="workflow-step reveal-on-scroll">
+                <div class="workflow-number">2</div>
+                <h5>Preprocessing</h5>
+                <p>Gambar dipersiapkan agar ukuran dan format lebih seragam.</p>
+            </div>
+
+            <div class="workflow-step reveal-on-scroll">
+                <div class="workflow-number">3</div>
+                <h5>Ekstraksi Fitur</h5>
+                <p>Sistem mengambil fitur yang digunakan untuk proses klasifikasi.</p>
+            </div>
+
+            <div class="workflow-step reveal-on-scroll">
+                <div class="workflow-number">4</div>
+                <h5>Klasifikasi KNN</h5>
+                <p>Fitur citra diproses oleh model K-Nearest Neighbor.</p>
+            </div>
+
+            <div class="workflow-step reveal-on-scroll">
+                <div class="workflow-number">5</div>
+                <h5>Hasil Akhir</h5>
+                <p>Website menampilkan jenis ikan hasil klasifikasi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="landing-section" id="jenis-ikan">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span class="badge-soft mb-3">Kelas Ikan</span>
+            <h2>Jenis Ikan yang Dikenali Sistem</h2>
+            <p>
+                Sistem ini mengenali tiga kelas utama berdasarkan dataset penelitian.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-md-4">
+                <div class="fish-card reveal-on-scroll">
+                    <div class="fish-card-top">
+                        <img
+                            src="{{ url_for('static', filename='img/tongkolhero.jpg') }}"
+                            alt="Ikan Tongkol"
+                            class="fish-card-image"
+                        >
+                    </div>
+                    <h4>Tongkol</h4>
+                    <p>
+                        Tongkol merupakan ikan laut yang memiliki tubuh memanjang,
+                        warna tubuh cenderung gelap, dan termasuk jenis ikan konsumsi
+                        yang banyak ditemukan di perairan Indonesia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="fish-card reveal-on-scroll">
+                    <div class="fish-card-top">
+                        <img
+                            src="{{ url_for('static', filename='img/kembunghero.png') }}"
+                            alt="Ikan Kembung"
+                            class="fish-card-image"
+                        >
+                    </div>
+                    <h4>Kembung</h4>
+                    <p>
+                        Kembung adalah ikan pelagis berukuran relatif kecil hingga sedang,
+                        memiliki bentuk tubuh ramping, dan dikenal sebagai ikan yang
+                        sering dikonsumsi oleh masyarakat.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="fish-card reveal-on-scroll">
+                    <div class="fish-card-top">
+                        <img
+                            src="{{ url_for('static', filename='img/tenggirihero.jpg') }}"
+                            alt="Ikan Tenggiri"
+                            class="fish-card-image"
+                        >
+                    </div>
+                    <h4>Tenggiri</h4>
+                    <p>
+                        Tenggiri merupakan ikan laut yang memiliki tubuh panjang,
+                        daging padat, dan ciri visual yang cukup kuat sehingga sering
+                        dijadikan objek pengenalan dalam klasifikasi citra ikan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="landing-cta">
+    <div class="container">
+        <div class="cta-box reveal-on-scroll">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2>Siap Menguji Sistem Klasifikasi Ikan?</h2>
+                    <p class="mb-0">
+                        Unggah citra ikan dan lihat hasil klasifikasi secara langsung melalui website ini.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url_for('klasifikasi') }}" class="btn btn-primary-modern btn-lg-modern">
+                        Mulai Sekarang
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

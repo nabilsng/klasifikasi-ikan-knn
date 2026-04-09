@@ -1,0 +1,27 @@
+=== HASIL FINAL GRID SEARCH KNN ===
+Best Accuracy        : 0.6571
+
+=== HASIL EVALUASI TEST ===
+Akurasi test            : 0.6129
+Precision test          : 0.6865
+Recall test             : 0.6129
+F1-Score test           : 0.6283
+
+=== Classification Report ===
+              precision    recall  f1-score   support
+
+     Kembung       0.50      0.74      0.60        23
+    Tenggiri       0.41      0.48      0.44        25
+     Tongkol       0.93      0.62      0.75        45
+
+    accuracy                           0.61        93
+   macro avg       0.62      0.61      0.60        93
+weighted avg       0.69      0.61      0.63        93
+
+=== Label Confusion Matrix ===
+['Kembung', 'Tenggiri', 'Tongkol']
+
+=== Confusion Matrix ===
+[[17  6  0]
+ [11 12  2]
+ [ 6 11 28]]

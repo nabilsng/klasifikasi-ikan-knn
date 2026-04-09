@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil | Klasifikasi Ikan{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="container">
+        <div class="section-heading text-center reveal">
+            <span class="badge-soft mb-3">Hasil Klasifikasi</span>
+            <h2>Hasil Identifikasi Jenis Ikan</h2>
+            <p>
+                Berikut adalah hasil klasifikasi citra ikan yang telah diproses
+                oleh sistem menggunakan model K-Nearest Neighbor.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="result-card h-100 reveal-on-scroll">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-6">
+                            <div class="result-image-box">
+                                <img
+                                    src="data:{{ image_mime }};base64,{{ image_data }}"
+                                    alt="Gambar Ikan"
+                                    class="result-image"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="result-text-box">
+                                <span class="result-label">Jenis ikan terklasifikasi</span>
+                                <h1 class="result-value">{{ result }}</h1>
+
+                                <p class="mb-4">
+                                    Sistem telah melakukan preprocessing, ekstraksi fitur,
+                                    dan klasifikasi berdasarkan kedekatan fitur citra
+                                    menggunakan model <strong>K-Nearest Neighbor (KNN)</strong>.
+                                </p>
+
+                                <div class="info-strip mb-4">
+                                    <div class="row g-3 text-center">
+                                        <div class="col-4">
+                                            <div class="mini-info">
+                                                <strong>Input</strong>
+                                                <span>Citra ikan</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="mini-info">
+                                                <strong>Metode</strong>
+                                                <span>KNN</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="mini-info">
+                                                <strong>Output</strong>
+                                                <span>{{ result }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="{{ url_for('klasifikasi') }}" class="btn btn-primary-modern">
+                                        Coba Lagi
+                                    </a>
+                                    <a href="{{ url_for('index') }}" class="btn btn-outline-modern">
+                                        Kembali ke Beranda
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="d-flex flex-column gap-4 h-100">
+                    <div class="premium-card reveal-on-scroll">
+                        <div class="premium-icon">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+                        <h5>Prediksi Berhasil</h5>
+                        <p class="mb-0">
+                            Sistem berhasil membaca citra yang diunggah dan menghasilkan
+                            prediksi jenis ikan berdasarkan model klasifikasi yang digunakan.
+                        </p>
+                    </div>
+
+                    <div class="premium-card reveal-on-scroll">
+                        <div class="premium-icon">
+                            <i class="bi bi-cpu"></i>
+                        </div>
+                        <h5>Metode yang Digunakan</h5>
+                        <p class="mb-0">
+                            Proses identifikasi dilakukan menggunakan algoritma
+                            <strong>K-Nearest Neighbor (KNN)</strong> dengan fitur citra
+                            hasil preprocessing dan ekstraksi.
+                        </p>
+                    </div>
+
+                    <div class="glass-card reveal-on-scroll">
+                        <span class="badge-soft mb-3">Kelas Sistem</span>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="stat-box w-100">
+                                    <h4>Tongkol</h4>
+                                    <p>Salah satu kelas ikan pada dataset</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="stat-box w-100">
+                                    <h4>Kembung</h4>
+                                    <p>Salah satu kelas ikan pada dataset</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="stat-box w-100">
+                                    <h4>Tenggiri</h4>
+                                    <p>Salah satu kelas ikan pada dataset</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card reveal-on-scroll">
+                        <span class="badge-soft mb-3">Langkah Berikutnya</span>
+                        <p class="mb-0">
+                            Anda dapat mencoba gambar lain untuk melihat hasil klasifikasi
+                            pada citra yang berbeda dan membandingkan output sistem.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

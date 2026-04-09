@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Klasifikasi | Klasifikasi Ikan{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="container">
+        <div class="section-heading text-center reveal">
+            <span class="badge-soft mb-3">Halaman Klasifikasi</span>
+            <h2>Unggah Citra Ikan</h2>
+            <p>
+                Pilih gambar ikan, lalu sistem akan memproses citra dan menampilkan
+                hasil klasifikasi secara otomatis.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4 align-items-start">
+            <div class="col-lg-7">
+                <div class="glass-card reveal-on-scroll">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                        <div>
+                            <span class="badge-soft mb-2">Upload Gambar</span>
+                            <h4 class="fw-bold mb-1">Masukkan citra ikan untuk diklasifikasikan</h4>
+                            <p class="mb-0 text-muted">
+                                Format yang didukung: JPG, JPEG, PNG, dan WEBP.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                        <div class="mb-4">
+                            <label for="image" class="form-label fw-semibold mb-2">Pilih Gambar</label>
+                            <input
+                                class="form-control custom-file-input"
+                                type="file"
+                                id="image"
+                                name="image"
+                                accept=".jpg,.jpeg,.png,.webp"
+                                required
+                            >
+                        </div>
+
+                        <div class="preview-wrapper mb-4" id="previewWrapper">
+                            <img id="previewImage" src="" alt="Preview Gambar" class="preview-image d-none">
+                            <div class="preview-placeholder" id="previewPlaceholder">
+                                <i class="bi bi-image"></i>
+                                <p class="mb-1 fw-semibold">Preview gambar akan muncul di sini</p>
+                                <small>Pastikan gambar ikan terlihat jelas sebelum diklasifikasikan.</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-between align-items-stretch align-items-sm-center">
+                            <div class="text-muted small">
+                                Sistem akan menjalankan preprocessing, ekstraksi fitur, dan prediksi KNN.
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-modern btn-lg-modern" id="submitBtn">
+                                <span class="btn-text">Klasifikasi Sekarang</span>
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" id="loadingSpinner"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="d-flex flex-column gap-4">
+                    <div class="info-strip reveal-on-scroll">
+                        <div class="row g-3 text-center">
+                            <div class="col-4">
+                                <div class="mini-info">
+                                    <strong>Input</strong>
+                                    <span>Citra ikan</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="mini-info">
+                                    <strong>Metode</strong>
+                                    <span>KNN</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="mini-info">
+                                    <strong>Kelas</strong>
+                                    <span>3 jenis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="premium-card reveal-on-scroll">
+                        <div class="premium-icon">
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                        <h5>Alur Proses</h5>
+                        <p class="mb-0">
+                            Gambar yang diunggah akan diproses melalui tahapan preprocessing,
+                            ekstraksi fitur, kemudian diklasifikasikan menggunakan model
+                            <strong>K-Nearest Neighbor</strong>.
+                        </p>
+                    </div>
+
+                    <div class="premium-card reveal-on-scroll">
+                        <div class="premium-icon">
+                            <i class="bi bi-tags"></i>
+                        </div>
+                        <h5>Kelas yang Dikenali</h5>
+                        <p class="mb-0">
+                            Sistem mengenali tiga kelas ikan utama, yaitu
+                            <strong>Tongkol</strong>, <strong>Kembung</strong>, dan
+                            <strong>Tenggiri</strong>.
+                        </p>
+                    </div>
+
+                    <div class="glass-card reveal-on-scroll">
+                        <span class="badge-soft mb-3">Catatan</span>
+                        <p class="mb-0">
+                            Gunakan gambar dengan objek ikan yang cukup jelas agar hasil klasifikasi
+                            lebih konsisten dan mudah dievaluasi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

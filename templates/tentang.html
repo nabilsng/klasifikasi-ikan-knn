@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang | Klasifikasi Ikan{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="container">
+        <div class="section-heading text-center reveal">
+            <span class="badge-soft mb-3">Tentang Sistem</span>
+            <h2>Tentang Website Klasifikasi Ikan</h2>
+            <p>
+                Website ini dirancang sebagai antarmuka klasifikasi citra ikan untuk membantu
+                proses identifikasi jenis ikan secara lebih cepat, sederhana, dan terukur.
+            </p>
+        </div>
+
+        <div class="glass-card mt-5 reveal-on-scroll">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge-soft mb-3">Ringkasan</span>
+                    <h3 class="fw-bold mb-3" style="font-size: 2rem; letter-spacing: -0.03em;">
+                        Sistem klasifikasi citra ikan berbasis K-Nearest Neighbor
+                    </h3>
+                    <p class="mb-3">
+                        Sistem ini menerima input berupa gambar ikan, kemudian melakukan
+                        <strong>preprocessing</strong>, <strong>ekstraksi fitur</strong>, dan
+                        <strong>klasifikasi</strong> menggunakan algoritma
+                        <strong>K-Nearest Neighbor (KNN)</strong>.
+                    </p>
+                    <p class="mb-0">
+                        Output akhir yang dihasilkan adalah prediksi jenis ikan ke dalam
+                        tiga kelas utama, yaitu <strong>Tongkol</strong>,
+                        <strong>Kembung</strong>, dan <strong>Tenggiri</strong>.
+                    </p>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="stat-box w-100">
+                                <h4>3</h4>
+                                <p>Kelas Ikan Utama</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="stat-box w-100">
+                                <h4>KNN</h4>
+                                <p>Metode Klasifikasi</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="stat-box w-100">
+                                <h4>Citra</h4>
+                                <p>Input Gambar Digital</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-lg-4">
+                <div class="premium-card reveal-on-scroll h-100">
+                    <div class="premium-icon">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <h5>Alur Sistem</h5>
+                    <p class="mb-0">
+                        Input citra dilakukan oleh pengguna, lalu sistem menjalankan
+                        preprocessing, ekstraksi fitur, klasifikasi KNN, dan menampilkan
+                        hasil prediksi secara otomatis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="premium-card reveal-on-scroll h-100">
+                    <div class="premium-icon">
+                        <i class="bi bi-bar-chart-line"></i>
+                    </div>
+                    <h5>Fitur yang Digunakan</h5>
+                    <p class="mb-0">
+                        Sistem memanfaatkan fitur warna <strong>HSV</strong> dan fitur
+                        tekstur <strong>GLCM</strong> sebagai dasar representasi citra
+                        sebelum diproses oleh model klasifikasi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="premium-card reveal-on-scroll h-100">
+                    <div class="premium-icon">
+                        <i class="bi bi-tags"></i>
+                    </div>
+                    <h5>Kelas Ikan</h5>
+                    <p class="mb-0">
+                        Model mengenali tiga jenis ikan utama, yaitu
+                        <strong>Tongkol</strong>, <strong>Kembung</strong>, dan
+                        <strong>Tenggiri</strong>, sesuai dengan dataset penelitian.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-lg-6">
+                <div class="glass-card h-100 reveal-on-scroll">
+                    <span class="badge-soft mb-3">Metode</span>
+                    <h4 class="fw-bold mb-3">Metode Klasifikasi</h4>
+                    <p class="mb-3">
+                        Website ini menggunakan algoritma
+                        <strong>K-Nearest Neighbor (KNN)</strong> untuk menentukan kelas ikan
+                        berdasarkan kedekatan fitur antara citra input dengan data latih.
+                    </p>
+                    <p class="mb-0">
+                        Pendekatan ini dipilih karena sederhana, mudah diimplementasikan,
+                        dan sesuai untuk proses klasifikasi berbasis fitur citra.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-card h-100 reveal-on-scroll">
+                    <span class="badge-soft mb-3">Tujuan</span>
+                    <h4 class="fw-bold mb-3">Tujuan Pengembangan Website</h4>
+                    <p class="mb-3">
+                        Website ini dibangun sebagai antarmuka pengguna yang memudahkan
+                        proses pengujian sistem klasifikasi ikan tanpa harus menjalankan
+                        proses secara manual.
+                    </p>
+                    <p class="mb-0">
+                        Dengan tampilan yang lebih sederhana dan terstruktur, pengguna dapat
+                        langsung mengunggah gambar ikan dan melihat hasil klasifikasi
+                        dengan lebih nyaman.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card mt-4 reveal-on-scroll">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge-soft mb-3">Kesimpulan Singkat</span>
+                    <h4 class="fw-bold mb-3">Sistem ini dirancang untuk penggunaan yang praktis</h4>
+                    <p class="mb-0">
+                        Website klasifikasi ikan ini berperan sebagai antarmuka modern untuk
+                        mendukung proses identifikasi jenis ikan berbasis citra digital.
+                        Pengguna cukup mengunggah gambar, lalu sistem akan memproses dan
+                        menampilkan hasil klasifikasi secara otomatis.
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url_for('klasifikasi') }}" class="btn btn-primary-modern btn-lg-modern">
+                        Coba Klasifikasi
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
